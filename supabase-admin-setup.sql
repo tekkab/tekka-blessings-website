@@ -1,5 +1,14 @@
--- Tekka Blessings website admin: run in Supabase SQL Editor.
--- Uses the existing public.admin_roles(user_id, email, role) table.
+-- Tekka Blessings website admin setup
+-- Run this entire script in Supabase Dashboard > SQL Editor > New query.
+-- After this runs, we will add your confirmed administrator email to admin_roles.
+
+create table if not exists public.admin_roles (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  email text unique not null,
+  role text not null default 'admin' check (role in ('super_admin','admin'))
+);
+alter table public.admin_roles enable row level security;
+
 create or replace function public.is_tekka_site_admin()
 returns boolean language sql stable security definer set search_path = public
 as $$
@@ -9,6 +18,10 @@ as $$
   );
 $$;
 grant execute on function public.is_tekka_site_admin() to authenticated;
+
+drop policy if exists "Admins can read their own role" on public.admin_roles;
+create policy "Admins can read their own role" on public.admin_roles
+for select to authenticated using (user_id = auth.uid());
 
 create table if not exists public.songs (
   id uuid primary key default gen_random_uuid(),
@@ -65,6 +78,3 @@ drop policy if exists "Admins update site media" on storage.objects;
 create policy "Admins update site media" on storage.objects for update to authenticated using (bucket_id = 'site-media' and public.is_tekka_site_admin()) with check (bucket_id = 'site-media' and public.is_tekka_site_admin());
 drop policy if exists "Admins delete site media" on storage.objects;
 create policy "Admins delete site media" on storage.objects for delete to authenticated using (bucket_id = 'site-media' and public.is_tekka_site_admin());
-
--- Ensure the known administrator's role remains assigned in admin_roles.
--- Existing user_id must match the auth.users record; do not insert a guessed UUID.
