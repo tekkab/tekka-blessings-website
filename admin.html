@@ -5,8 +5,8 @@
 <section id="loginView" class="card login"><div class="eyebrow">TEKKA BLESSINGS</div><h1>Website Administration</h1><p>Sign in securely with your administrator email. We'll send you a one-time sign-in link.</p><div class="notice">Administrator access is restricted to approved accounts. Public visitors cannot access this dashboard.</div><input id="email" type="email" autocomplete="email" placeholder="Administrator email"><button id="sendLink" class="btn" style="width:100%">Send secure sign-in link</button><div id="loginStatus" class="status"></div><p><a href="./" style="color:var(--blue)">← Return to public website</a></p></section>
 <div id="appView" class="shell hidden"><aside class="side"><div class="brand">Tekka Blessings</div><div class="sub">WEBSITE ADMINISTRATION</div><nav class="nav"><button class="active" data-tab="overview">Overview</button><button data-tab="songs">Music</button><button data-tab="posts">Blog Posts</button><button data-tab="messages">Enquiries</button><button data-tab="settings">Connection</button></nav><div class="sidefoot">Secure administrator area<br><span id="signedIn"></span><br><button id="signOut" class="btn light" style="margin-top:12px">Sign out</button></div></aside><main class="main"><div class="top"><div><div class="eyebrow">CONTROL CENTRE</div><h1 class="heading" id="pageTitle">Overview</h1><div class="muted">Manage your ministry website content.</div></div><span class="pill">SUPER ADMIN AREA</span></div><div id="panel"></div></main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const SUPABASE_URL='YOUR_SUPABASE_PROJECT_URL';
-const SUPABASE_ANON_KEY='YOUR_SUPABASE_ANON_KEY';
+const SUPABASE_URL='https://ixysphxkwwwjusrdmjur.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_8HCnGg_18mYaHFxr3X4VBA_P6jbvNid';
 const configured=SUPABASE_URL.startsWith('https://')&&SUPABASE_ANON_KEY!=='YOUR_SUPABASE_ANON_KEY';
 let client=null,user=null,role=null;
 const $=id=>document.getElementById(id);
