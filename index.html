@@ -492,7 +492,6 @@ footer p{margin:0}
       if(book.subtitle)details.append(el('p','book-subtitle',book.subtitle));
       details.append(el('p','book-meta',[book.author,book.publication_year].filter(Boolean).join(' · ')));
       const actions=el('div','book-actions');
-      if(book.pdf_url){const read=el('a','btn solid','Read PDF');read.href=book.pdf_url;read.target='_blank';read.rel='noopener';actions.append(read);}
       const order=el('a','btn solid','Order this book');order.href='https://wa.me/'+orderNumber+'?text='+encodeURIComponent('Hello Tekka, I would like to order the book: '+book.title);order.target='_blank';order.rel='noopener';actions.append(order);
       details.append(actions);
       const comments=el('div','book-comments');comments.append(el('h4','','Reader comments'));
