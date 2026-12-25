@@ -182,6 +182,32 @@ header{z-index:1000!important}
 .site-menu a:hover,.site-menu a:focus{background:rgba(255,255,255,.14);text-decoration:none}
 @media(max-width:760px){.site-nav{align-items:center!important;flex-direction:row!important;gap:12px!important}.site-menu{right:0}.site-menu a{font-size:14px!important}}
 
+
+/* About page editorial layout */
+body[data-page="about"] .hero{display:none}
+body[data-page="about"] .about{padding:clamp(64px,9vw,120px) 0 88px;background:linear-gradient(180deg,var(--soft) 0%,var(--bg) 100%)}
+body[data-page="about"] .about-intro{max-width:1160px;display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(38px,7vw,96px);align-items:center}
+body[data-page="about"] .about-copy{padding:12px 0}
+body[data-page="about"] .eyebrow{font:600 11px/1.4 Montserrat,sans-serif;letter-spacing:.22em;color:var(--blue);margin:0 0 24px}
+body[data-page="about"] .about h2{font-size:clamp(3rem,6.4vw,5.8rem);letter-spacing:-.025em;margin:0 0 28px}
+body[data-page="about"] .about h2 em{color:var(--blue);font-weight:400}
+body[data-page="about"] .about-copy p:not(.eyebrow){font-size:16px;color:var(--muted);line-height:1.95;max-width:54ch}
+body[data-page="about"] .about-copy .about-lead{font-size:clamp(1.12rem,1.8vw,1.35rem)!important;color:var(--ink)!important;line-height:1.75!important}
+body[data-page="about"] .about-copy .btn{margin-top:14px;padding:15px 27px}
+body[data-page="about"] .about-photo{margin:0;position:relative;padding:0 0 30px 30px}
+body[data-page="about"] .about-photo:before{content:"";position:absolute;left:0;top:30px;bottom:0;width:72%;border:1px solid var(--blue);opacity:.42;border-radius:4px}
+body[data-page="about"] .about-photo .portrait{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 28%;padding:0;border:0;border-radius:4px;box-shadow:0 24px 60px rgba(12,26,75,.16)}
+body[data-page="about"] .about-photo figcaption{position:relative;z-index:2;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:-1px 0 0;padding:16px 18px;background:var(--navy);color:#fff;font-size:10px;letter-spacing:.12em}
+body[data-page="about"] .about-photo figcaption span+span{color:#cbd5ff;letter-spacing:.06em}
+body[data-page="about"] #full-bio{padding:88px 0 104px;background:var(--bg);border-top:1px solid var(--line)}
+body[data-page="about"] #full-bio .wrap{max-width:850px}
+body[data-page="about"] #full-bio h2{font-size:clamp(2.8rem,5vw,4.4rem);margin-bottom:14px}
+body[data-page="about"] #full-bio .lead{font:italic 400 clamp(1.35rem,2.5vw,1.8rem)/1.5 "Cormorant Garamond",Georgia,serif;color:var(--blue);margin:0 0 38px}
+body[data-page="about"] #full-bio p:not(.lead){max-width:none;font-size:15px;line-height:2;color:var(--muted);margin:0 0 22px}
+body[data-page="about"] #full-bio strong{color:var(--ink)}
+body[data-page="about"] #full-bio .closing{margin-top:36px!important;padding:24px 28px;border-left:3px solid var(--blue);background:var(--soft);font:italic 400 1.45rem/1.6 "Cormorant Garamond",Georgia,serif!important;color:var(--ink)!important}
+@media(max-width:760px){body[data-page="about"] .about-intro{grid-template-columns:1fr;gap:38px}body[data-page="about"] .about-photo{max-width:560px;margin:0 auto}body[data-page="about"] .about{padding-top:54px}body[data-page="about"] #full-bio{padding:64px 0}}
+
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
@@ -198,14 +224,18 @@ header{z-index:1000!important}
   <a class="btn" href="music.html">Listen now</a><a class="btn ghost" href="about.html">About Tekka</a>
 </div></div>
 
-<section id="about" class="about"><div class="wrap two">
-  <div>
-    <h2>About Tekka</h2>
-    <p>Tekka Blessings is a passionate music minister, called and anointed to lead people into the presence of Jesus through the power of worship and song.</p>
-    <p>With a heart devoted to God, his ministry seeks to inspire faith, touch lives, and create an atmosphere where people encounter the transforming presence of Christ.</p>
-    <p><button type="button" class="btn solid" id="moreBtn" aria-expanded="false" aria-controls="full-bio">More about Tekka</button></p>
+<section id="about" class="about"><div class="wrap about-intro">
+  <div class="about-copy">
+    <p class="eyebrow">THE HEART BEHIND THE SOUND</p>
+    <h2>More than music.<br><em>A life of worship.</em></h2>
+    <p class="about-lead">I am Tekka Blessings — a gospel music minister called to lead people into the presence of Jesus through song.</p>
+    <p>My desire is to see lives encounter God, hearts restored and a generation arise with a true sound unto the Lord. Every song is an invitation to draw closer to Jesus.</p>
+    <button type="button" class="btn solid" id="moreBtn" aria-expanded="false" aria-controls="full-bio">Discover my story <span aria-hidden="true">→</span></button>
   </div>
-  <img class="portrait" src="./Tekk.png?v=2" alt="Tekka Blessings portrait" width="900" height="900">
+  <figure class="about-photo">
+    <img class="portrait" src="./Tekk.png?v=2" alt="Portrait of Tekka Blessings" width="900" height="900">
+    <figcaption><span>TEKKA BLESSINGS</span><span>Worship • Surrender • His Presence</span></figcaption>
+  </figure>
 </div></section>
 
 <section id="full-bio" class="full" hidden><div class="wrap">
